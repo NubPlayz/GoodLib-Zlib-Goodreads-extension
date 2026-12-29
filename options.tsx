@@ -2,21 +2,21 @@ import { useEffect, useState } from "react"
 import { MultiSelectDropdown } from "./MultiSelectDropdown"
 import "./options.css"
 import {
-  ANNA_DOMAIN_KEY,
-  ANNA_FILTERS_KEY,
-  ANNA_FORMATS,
-  ANNA_LANGUAGE_OPTIONS,
-  ANNA_SORT_OPTIONS,
   AUDIOBOOKBAY_DOMAIN_KEY,
-  DEFAULT_ANNA_DOMAIN,
   DEFAULT_AUDIOBOOKBAY_DOMAIN,
+  DEFAULT_WELIB_DOMAIN,
   DEFAULT_ZLIB_DOMAIN,
+  WELIB_DOMAIN_KEY,
+  WELIB_FILTERS_KEY,
+  WELIB_FORMATS,
+  WELIB_LANGUAGE_OPTIONS,
+  WELIB_SORT_OPTIONS,
   ZLIB_DOMAIN_KEY,
   ZLIB_FILTERS_KEY,
   ZLIB_FORMATS,
   ZLIB_LANGUAGE_OPTIONS,
   ZLIB_SORT_OPTIONS,
-  type AnnaPreferences,
+  type WelibPreferences,
   type ZlibPreferences
 } from "./search-filters"
 
@@ -35,10 +35,10 @@ const domains = [
   "z-library.ec"
 ]
 
-const annaDomains = [
-  "annas-archive.gd",
-  "annas-archive.gl",
-  "annas-archive.pk"
+const welibDomains = [
+  "welib.gl",
+  "welib.org",
+  "welib.st"
 ]
 
 const audiobookbayDomains = [
@@ -47,7 +47,7 @@ const audiobookbayDomains = [
 
 const formatDomainLabel = (domain: string) => domain.replace(/^https?:\/\//, "")
 
-const annaFormatOptions = ANNA_FORMATS.map((ext) => ({
+const welibFormatOptions = WELIB_FORMATS.map((ext) => ({
   value: ext,
   label: ext
 }))
@@ -59,12 +59,12 @@ const zlibFormatOptions = ZLIB_FORMATS.map((ext) => ({
 
 function OptionsIndex() {
   const [selectedDomain, setSelectedDomain] = useState(DEFAULT_ZLIB_DOMAIN)
-  const [selectedAnnaDomain, setSelectedAnnaDomain] = useState(DEFAULT_ANNA_DOMAIN)
+  const [selectedWelibDomain, setSelectedWelibDomain] = useState(DEFAULT_WELIB_DOMAIN)
   const [selectedAudiobookbayDomain, setSelectedAudiobookbayDomain] = useState(
     DEFAULT_AUDIOBOOKBAY_DOMAIN
   )
 
-  const [annaFilters, setAnnaFilters] = useState<AnnaPreferences>({
+  const [welibFilters, setWelibFilters] = useState<WelibPreferences>({
     sort: undefined,
     formats: [],
     languages: []
@@ -76,32 +76,32 @@ function OptionsIndex() {
     languages: []
   })
 
-  const [isAnnaAdvancedOpen, setIsAnnaAdvancedOpen] = useState(false)
+  const [isWelibAdvancedOpen, setIsWelibAdvancedOpen] = useState(false)
   const [isZlibAdvancedOpen, setIsZlibAdvancedOpen] = useState(false)
 
   useEffect(() => {
     chrome.storage.sync.get(
       [
         ZLIB_DOMAIN_KEY,
-        ANNA_DOMAIN_KEY,
+        WELIB_DOMAIN_KEY,
         AUDIOBOOKBAY_DOMAIN_KEY,
-        ANNA_FILTERS_KEY,
+        WELIB_FILTERS_KEY,
         ZLIB_FILTERS_KEY
       ],
       (res) => {
         if (res[ZLIB_DOMAIN_KEY]) setSelectedDomain(res[ZLIB_DOMAIN_KEY])
-        if (res[ANNA_DOMAIN_KEY]) setSelectedAnnaDomain(res[ANNA_DOMAIN_KEY])
+        if (res[WELIB_DOMAIN_KEY]) setSelectedWelibDomain(res[WELIB_DOMAIN_KEY])
         if (res[AUDIOBOOKBAY_DOMAIN_KEY]) {
           setSelectedAudiobookbayDomain(res[AUDIOBOOKBAY_DOMAIN_KEY])
         }
-        if (res[ANNA_FILTERS_KEY]) {
-          setAnnaFilters({
-            sort: res[ANNA_FILTERS_KEY].sort,
-            formats: Array.isArray(res[ANNA_FILTERS_KEY].formats)
-              ? res[ANNA_FILTERS_KEY].formats
+        if (res[WELIB_FILTERS_KEY]) {
+          setWelibFilters({
+            sort: res[WELIB_FILTERS_KEY].sort,
+            formats: Array.isArray(res[WELIB_FILTERS_KEY].formats)
+              ? res[WELIB_FILTERS_KEY].formats
               : [],
-            languages: Array.isArray(res[ANNA_FILTERS_KEY].languages)
-              ? res[ANNA_FILTERS_KEY].languages
+            languages: Array.isArray(res[WELIB_FILTERS_KEY].languages)
+              ? res[WELIB_FILTERS_KEY].languages
               : []
           })
         }
@@ -125,9 +125,9 @@ function OptionsIndex() {
     chrome.storage.sync.set({ [ZLIB_DOMAIN_KEY]: domain })
   }
 
-  const handleAnnaDomainChange = (domain: string) => {
-    setSelectedAnnaDomain(domain)
-    chrome.storage.sync.set({ [ANNA_DOMAIN_KEY]: domain })
+  const handleWelibDomainChange = (domain: string) => {
+    setSelectedWelibDomain(domain)
+    chrome.storage.sync.set({ [WELIB_DOMAIN_KEY]: domain })
   }
 
   const handleAudiobookbayDomainChange = (domain: string) => {
@@ -135,10 +135,10 @@ function OptionsIndex() {
     chrome.storage.sync.set({ [AUDIOBOOKBAY_DOMAIN_KEY]: domain })
   }
 
-  const updateAnnaFilters = (updates: Partial<AnnaPreferences>) => {
-    const next = { ...annaFilters, ...updates }
-    setAnnaFilters(next)
-    chrome.storage.sync.set({ [ANNA_FILTERS_KEY]: next })
+  const updateWelibFilters = (updates: Partial<WelibPreferences>) => {
+    const next = { ...welibFilters, ...updates }
+    setWelibFilters(next)
+    chrome.storage.sync.set({ [WELIB_FILTERS_KEY]: next })
   }
 
   const updateZlibFilters = (updates: Partial<ZlibPreferences>) => {
@@ -147,14 +147,14 @@ function OptionsIndex() {
     chrome.storage.sync.set({ [ZLIB_FILTERS_KEY]: next })
   }
 
-  const handleResetAnnaFilters = () => {
-    const defaultFilters: AnnaPreferences = {
+  const handleResetWelibFilters = () => {
+    const defaultFilters: WelibPreferences = {
       sort: undefined,
       formats: [],
       languages: []
     }
-    setAnnaFilters(defaultFilters)
-    chrome.storage.sync.set({ [ANNA_FILTERS_KEY]: defaultFilters })
+    setWelibFilters(defaultFilters)
+    chrome.storage.sync.set({ [WELIB_FILTERS_KEY]: defaultFilters })
   }
 
   const handleResetZlibFilters = () => {
@@ -175,23 +175,23 @@ function OptionsIndex() {
         <p className="last-updated">Customize source domains and search filters.</p>
         <section className="settings-section">
           <div className="section-header">
-            <h2>Anna's Archive Settings</h2>
+            <h2>WeLib Settings</h2>
           </div>
           <p className="description">
-            Configure mirror domain and custom search filters for Anna's Archive.
+            Configure mirror domain and custom search filters for WeLib.
           </p>
 
           <div className="form-group">
-            <label className="form-label" htmlFor="anna-domain-select">Mirror Domain</label>
+            <label className="form-label" htmlFor="welib-domain-select">Mirror Domain</label>
             <select
-              id="anna-domain-select"
-              value={selectedAnnaDomain}
-              onChange={(e) => handleAnnaDomainChange(e.target.value)}
+              id="welib-domain-select"
+              value={selectedWelibDomain}
+              onChange={(e) => handleWelibDomainChange(e.target.value)}
             >
-              {!annaDomains.includes(selectedAnnaDomain) && (
-                <option value={selectedAnnaDomain}>{selectedAnnaDomain}</option>
+              {!welibDomains.includes(selectedWelibDomain) && (
+                <option value={selectedWelibDomain}>{selectedWelibDomain}</option>
               )}
-              {annaDomains.map((d) => (
+              {welibDomains.map((d) => (
                 <option key={d} value={d}>
                   {d}
                 </option>
@@ -199,42 +199,42 @@ function OptionsIndex() {
             </select>
           </div>
 
-          <div className={`advanced-filters-box ${isAnnaAdvancedOpen ? "advanced-filters-box--open" : ""}`}>
+          <div className={`advanced-filters-box ${isWelibAdvancedOpen ? "advanced-filters-box--open" : ""}`}>
             <div className="advanced-filters-header">
               <button
                 type="button"
                 className="advanced-filters-toggle"
-                onClick={() => setIsAnnaAdvancedOpen((prev) => !prev)}
-                aria-expanded={isAnnaAdvancedOpen}
+                onClick={() => setIsWelibAdvancedOpen((prev) => !prev)}
+                aria-expanded={isWelibAdvancedOpen}
               >
-                <span className={`advanced-filters-chevron ${isAnnaAdvancedOpen ? "advanced-filters-chevron--open" : ""}`}>
+                <span className={`advanced-filters-chevron ${isWelibAdvancedOpen ? "advanced-filters-chevron--open" : ""}`}>
                   ▶
                 </span>
                 <span className="advanced-filters-title">Advanced Search Filters</span>
               </button>
 
-              {isAnnaAdvancedOpen && (
+              {isWelibAdvancedOpen && (
                 <button
                   type="button"
                   className="reset-section-btn"
-                  onClick={handleResetAnnaFilters}
-                  title="Reset Anna's Archive filters to default"
+                  onClick={handleResetWelibFilters}
+                  title="Reset WeLib filters to default"
                 >
                   Revert to Default
                 </button>
               )}
             </div>
 
-            {isAnnaAdvancedOpen && (
+            {isWelibAdvancedOpen && (
               <div className="advanced-filters-content">
                 <div className="form-group">
-                  <label className="form-label" htmlFor="anna-sort-select">Sort By</label>
+                  <label className="form-label" htmlFor="welib-sort-select">Sort By</label>
                   <select
-                    id="anna-sort-select"
-                    value={annaFilters.sort ?? ""}
-                    onChange={(e) => updateAnnaFilters({ sort: e.target.value })}
+                    id="welib-sort-select"
+                    value={welibFilters.sort ?? ""}
+                    onChange={(e) => updateWelibFilters({ sort: e.target.value })}
                   >
-                    {ANNA_SORT_OPTIONS.map((opt) => (
+                    {WELIB_SORT_OPTIONS.map((opt) => (
                       <option key={opt.value} value={opt.value}>
                         {opt.label}
                       </option>
@@ -244,18 +244,18 @@ function OptionsIndex() {
 
                 <MultiSelectDropdown
                   label="File Formats"
-                  options={annaFormatOptions}
-                  selected={annaFilters.formats || []}
-                  onChange={(formats) => updateAnnaFilters({ formats })}
+                  options={welibFormatOptions}
+                  selected={welibFilters.formats || []}
+                  onChange={(formats) => updateWelibFilters({ formats })}
                   placeholder="All Formats"
                   searchPlaceholder="Search formats (e.g. epub, pdf)..."
                 />
 
                 <MultiSelectDropdown
                   label="Languages"
-                  options={ANNA_LANGUAGE_OPTIONS}
-                  selected={annaFilters.languages || []}
-                  onChange={(languages) => updateAnnaFilters({ languages })}
+                  options={WELIB_LANGUAGE_OPTIONS}
+                  selected={welibFilters.languages || []}
+                  onChange={(languages) => updateWelibFilters({ languages })}
                   placeholder="All Languages"
                   searchPlaceholder="Search languages (e.g. English, French, zh)..."
                 />

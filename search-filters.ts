@@ -1,4 +1,4 @@
-export interface AnnaPreferences {
+export interface WelibPreferences {
   sort?: string
   formats?: string[]
   languages?: string[]
@@ -16,16 +16,16 @@ export interface FilterOption {
 }
 
 export const DEFAULT_ZLIB_DOMAIN = "z-lib.sk"
-export const DEFAULT_ANNA_DOMAIN = "annas-archive.gd"
+export const DEFAULT_WELIB_DOMAIN = "welib.gl"
 export const DEFAULT_AUDIOBOOKBAY_DOMAIN = "https://audiobookbay.lu"
 
 export const ZLIB_DOMAIN_KEY = "zlibDomain"
-export const ANNA_DOMAIN_KEY = "annaDomain"
+export const WELIB_DOMAIN_KEY = "welibDomain"
 export const AUDIOBOOKBAY_DOMAIN_KEY = "audiobookbayDomain"
-export const ANNA_FILTERS_KEY = "annaFilters"
+export const WELIB_FILTERS_KEY = "welibFilters"
 export const ZLIB_FILTERS_KEY = "zlibFilters"
 
-export const ANNA_SORT_OPTIONS: FilterOption[] = [
+export const WELIB_SORT_OPTIONS: FilterOption[] = [
   { value: "", label: "Most Relevant" },
   { value: "newest", label: "Newest (Publication Year)" },
   { value: "oldest", label: "Oldest (Publication Year)" },
@@ -36,53 +36,49 @@ export const ANNA_SORT_OPTIONS: FilterOption[] = [
   { value: "random", label: "Random" }
 ]
 
-export const ANNA_FORMATS: string[] = [
+export const WELIB_FORMATS: string[] = [
   "pdf",
   "epub",
-  "zip",
   "mobi",
   "fb2",
   "cbr",
+  "djvu",
   "cbz",
   "txt",
-  "djvu",
   "azw3",
   "doc",
   "lit",
-  "rtf",
+  "zip",
   "rar",
+  "rtf",
   "htm",
   "html",
-  "docx",
   "mht",
+  "docx",
   "lrf",
   "jpg",
-  "uvz",
+  "opf",
   "chm",
   "azw",
   "pdb",
   "odt",
   "ppt",
-  "kfx",
-  "prc",
   "xls",
   "xlsx",
-  "json",
+  "prc",
   "tar",
-  "tif",
   "snb",
+  "tif",
   "updb",
   "htmlz",
   "7z",
-  "cb7",
   "gz",
+  "cb7",
   "pptx",
-  "png",
-  "exe",
-  "ai"
+  "exe"
 ]
 
-const ANNA_LANGUAGE_NAMES: Record<string, string> = {
+const WELIB_LANGUAGE_NAMES: Record<string, string> = {
   en: "English",
   zh: "Chinese",
   es: "Spanish",
@@ -112,7 +108,7 @@ const ANNA_LANGUAGE_NAMES: Record<string, string> = {
   el: "Greek",
   lt: "Lithuanian",
   ca: "Catalan",
-  bn: "Bengali",
+  bn: "Bangla",
   no: "Norwegian",
   af: "Afrikaans",
   fi: "Finnish",
@@ -148,7 +144,6 @@ const ANNA_LANGUAGE_NAMES: Record<string, string> = {
   fil: "Filipino",
   te: "Telugu",
   ky: "Kyrgyz",
-  arz: "Egyptian Arabic",
   ms: "Malay",
   az: "Azerbaijani",
   sw: "Swahili",
@@ -158,7 +153,6 @@ const ANNA_LANGUAGE_NAMES: Record<string, string> = {
   sq: "Albanian",
   uz: "Uzbek",
   eu: "Basque",
-  av: "Avaric",
   bs: "Bosnian",
   my: "Burmese",
   am: "Amharic",
@@ -179,13 +173,15 @@ const ANNA_LANGUAGE_NAMES: Record<string, string> = {
   su: "Sundanese",
   tg: "Tajik",
   nb: "Norwegian Bokmål",
-  ckb: "Central Kurdish",
+  mfe: "Morisyen",
   mg: "Malagasy",
   xh: "Xhosa",
+  cv: "Chuvash",
+  ny: "Nyanja",
   ha: "Hausa"
 }
 
-export const ANNA_LANGUAGES: string[] = [
+export const WELIB_LANGUAGES: string[] = [
   "en",
   "zh",
   "es",
@@ -251,7 +247,6 @@ export const ANNA_LANGUAGES: string[] = [
   "fil",
   "te",
   "ky",
-  "arz",
   "ms",
   "az",
   "sw",
@@ -261,7 +256,6 @@ export const ANNA_LANGUAGES: string[] = [
   "sq",
   "uz",
   "eu",
-  "av",
   "bs",
   "my",
   "am",
@@ -282,15 +276,17 @@ export const ANNA_LANGUAGES: string[] = [
   "su",
   "tg",
   "nb",
-  "ckb",
+  "mfe",
   "mg",
   "xh",
+  "cv",
+  "ny",
   "ha"
 ]
 
-export const ANNA_LANGUAGE_OPTIONS: FilterOption[] = ANNA_LANGUAGES.map((code) => ({
+export const WELIB_LANGUAGE_OPTIONS: FilterOption[] = WELIB_LANGUAGES.map((code) => ({
   value: code,
-  label: `${ANNA_LANGUAGE_NAMES[code] || code} (${code})`
+  label: `${WELIB_LANGUAGE_NAMES[code] || code} (${code})`
 }))
 
 export const ZLIB_SORT_OPTIONS: FilterOption[] = [
@@ -519,12 +515,12 @@ const normalizeDomain = (domain: string, fallback: string): string => {
   return clean || fallback
 }
 
-export function buildAnnaSearchUrl(
+export function buildWelibSearchUrl(
   query: string,
-  preferences?: AnnaPreferences,
-  domain: string = DEFAULT_ANNA_DOMAIN
+  preferences?: WelibPreferences,
+  domain: string = DEFAULT_WELIB_DOMAIN
 ): string {
-  const cleanDomain = normalizeDomain(domain, DEFAULT_ANNA_DOMAIN)
+  const cleanDomain = normalizeDomain(domain, DEFAULT_WELIB_DOMAIN)
   const encodedQuery = encodeURIComponent(query)
 
   const hasSort = Boolean(preferences?.sort)
