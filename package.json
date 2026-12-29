@@ -2,8 +2,8 @@
   "name": "goodlib",
   "displayName": "GoodLIB -Zlib & Anna's Archive Extension",
   "version": "1.0.12",
-  "description": "Open books from Goodreads,StoryGraph,Hardcover,Babelio and more in Z-Lib,Anna's Archive,AudiobookBay or GutenBerg in one click.",
-  "author": "Plasmo Corp. <foss@plasmo.com>",
+  "description": "Open books from Goodreads,StoryGraph,Hardcover,Babelio and more in Z-Lib,Anna's Archive,AudiobookBay,GutenBerg or welib in one click.",
+  "author": "nubplayz",
   "scripts": {
     "dev": "plasmo dev",
     "build": "plasmo build",
