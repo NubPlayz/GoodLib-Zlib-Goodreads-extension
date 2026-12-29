@@ -1,16 +1,16 @@
 import "./content.css"
 import {
-  ANNA_DOMAIN_KEY,
-  ANNA_FILTERS_KEY,
   AUDIOBOOKBAY_DOMAIN_KEY,
-  DEFAULT_ANNA_DOMAIN,
   DEFAULT_AUDIOBOOKBAY_DOMAIN,
+  DEFAULT_WELIB_DOMAIN,
   DEFAULT_ZLIB_DOMAIN,
+  WELIB_DOMAIN_KEY,
+  WELIB_FILTERS_KEY,
   ZLIB_DOMAIN_KEY,
   ZLIB_FILTERS_KEY,
-  buildAnnaSearchUrl,
+  buildWelibSearchUrl,
   buildZlibSearchUrl,
-  type AnnaPreferences,
+  type WelibPreferences,
   type ZlibPreferences
 } from "./search-filters"
 
@@ -34,7 +34,7 @@ export const config = {
 const CHIP_ATTR = "data-goodlib-zlib-chip"
 const CHIP_CLASS = "goodlib-chip"
 const ZLIB_ENABLED_KEY = "zlibEnabled"
-const ANNA_ENABLED_KEY = "annaEnabled"
+const WELIB_ENABLED_KEY = "welibEnabled"
 const AUDIOBOOKBAY_ENABLED_KEY = "audiobookbayEnabled"
 const GUTENBERG_ENABLED_KEY = "gutenbergEnabled"
 const OCEANOFPDF_ENABLED_KEY = "oceanofpdfEnabled"
@@ -49,10 +49,10 @@ const BARNES_NOBLE_HOST = "www.barnesandnoble.com"
 const DEFAULT_DOMAIN = DEFAULT_ZLIB_DOMAIN
 
 let currentZlibDomain = DEFAULT_DOMAIN
-let currentAnnaDomain = DEFAULT_ANNA_DOMAIN
+let currentWelibDomain = DEFAULT_WELIB_DOMAIN
 let currentAudiobookbayDomain = DEFAULT_AUDIOBOOKBAY_DOMAIN
 
-let annaFilters: AnnaPreferences = {}
+let welibFilters: WelibPreferences = {}
 let zlibFilters: ZlibPreferences = {}
 
 const goodreadsTitleSelectors = [
@@ -269,11 +269,11 @@ const removeChip = () => {
   }
 }
 
-type SourceKey = "zlib" | "anna" | "audiobookbay" | "gutenberg" | "oceanofpdf"
+type SourceKey = "zlib" | "welib" | "audiobookbay" | "gutenberg" | "oceanofpdf"
 
 const sourceMeta: Record<SourceKey, { label: string; glyph: string }> = {
   zlib: { label: "Z-Lib", glyph: "z" },
-  anna: { label: "Anna's", glyph: "A" },
+  welib: { label: "WeLib", glyph: "W" },
   audiobookbay: { label: "AudiobookBay", glyph: "AB" },
   gutenberg: { label: "Gutenberg", glyph: "PG" },
   oceanofpdf: { label: "OceanofPDF", glyph: "OP" }
@@ -289,8 +289,8 @@ const normalizeAudiobookbayDomain = (value: string) => {
 }
 
 const buildSourceUrl = (source: SourceKey, query: string) => {
-  if (source === "anna") {
-    return buildAnnaSearchUrl(query, annaFilters, currentAnnaDomain)
+  if (source === "welib") {
+    return buildWelibSearchUrl(query, welibFilters, currentWelibDomain)
   }
   if (source === "zlib") {
     return buildZlibSearchUrl(query, zlibFilters, currentZlibDomain)
@@ -375,13 +375,13 @@ const injectChips = (enabledBySource: Record<SourceKey, boolean>) => {
     orderedChips.push(zlibChip)
   }
 
-  let annaChip = wrap.querySelector(`[${CHIP_ATTR}="anna"]`)
-  if (!(annaChip instanceof HTMLElement) && enabledBySource.anna) {
-    annaChip = makeChip("anna", searchQuery)
+  let welibChip = wrap.querySelector(`[${CHIP_ATTR}="welib"]`)
+  if (!(welibChip instanceof HTMLElement) && enabledBySource.welib) {
+    welibChip = makeChip("welib", searchQuery)
   }
-  if (annaChip instanceof HTMLElement && enabledBySource.anna) {
-    annaChip.setAttribute("data-search-query", searchQuery)
-    orderedChips.push(annaChip)
+  if (welibChip instanceof HTMLElement && enabledBySource.welib) {
+    welibChip.setAttribute("data-search-query", searchQuery)
+    orderedChips.push(welibChip)
   }
 
   let audiobookbayChip = wrap.querySelector(`[${CHIP_ATTR}="audiobookbay"]`)
@@ -426,7 +426,7 @@ const injectChips = (enabledBySource: Record<SourceKey, boolean>) => {
 
 const enabledBySource: Record<SourceKey, boolean> = {
   zlib: true,
-  anna: true,
+  welib: true,
   audiobookbay: true,
   oceanofpdf: true,
   gutenberg: true
@@ -435,7 +435,7 @@ const enabledBySource: Record<SourceKey, boolean> = {
 const syncChipToState = () => {
   if (
     !enabledBySource.zlib &&
-    !enabledBySource.anna &&
+    !enabledBySource.welib &&
     !enabledBySource.audiobookbay &&
     !enabledBySource.gutenberg &&
     !enabledBySource.oceanofpdf
@@ -451,30 +451,30 @@ const initializeEnabledState = () => {
   chrome.storage.sync.get(
     [
       ZLIB_ENABLED_KEY,
-      ANNA_ENABLED_KEY,
+      WELIB_ENABLED_KEY,
       AUDIOBOOKBAY_ENABLED_KEY,
       GUTENBERG_ENABLED_KEY,
       OCEANOFPDF_ENABLED_KEY,
       ZLIB_DOMAIN_KEY,
-      ANNA_DOMAIN_KEY,
+      WELIB_DOMAIN_KEY,
       AUDIOBOOKBAY_DOMAIN_KEY,
-      ANNA_FILTERS_KEY,
+      WELIB_FILTERS_KEY,
       ZLIB_FILTERS_KEY
     ],
     (result) => {
       const zlibStored = result[ZLIB_ENABLED_KEY]
-      const annaStored = result[ANNA_ENABLED_KEY]
+      const welibStored = result[WELIB_ENABLED_KEY]
       const audiobookbayStored = result[AUDIOBOOKBAY_ENABLED_KEY]
       const gutenbergStored = result[GUTENBERG_ENABLED_KEY]
       const oceanofpdfStored = result[OCEANOFPDF_ENABLED_KEY]
       const domainStored = result[ZLIB_DOMAIN_KEY]
-      const annaDomainStored = result[ANNA_DOMAIN_KEY]
+      const welibDomainStored = result[WELIB_DOMAIN_KEY]
       const audiobookbayDomainStored = result[AUDIOBOOKBAY_DOMAIN_KEY]
-      const annaFiltersStored = result[ANNA_FILTERS_KEY]
+      const welibFiltersStored = result[WELIB_FILTERS_KEY]
       const zlibFiltersStored = result[ZLIB_FILTERS_KEY]
 
       enabledBySource.zlib = typeof zlibStored === "boolean" ? zlibStored : true
-      enabledBySource.anna = typeof annaStored === "boolean" ? annaStored : true
+      enabledBySource.welib = typeof welibStored === "boolean" ? welibStored : true
       enabledBySource.audiobookbay =
         typeof audiobookbayStored === "boolean" ? audiobookbayStored : true
       enabledBySource.oceanofpdf =
@@ -485,14 +485,14 @@ const initializeEnabledState = () => {
       if (domainStored) {
         currentZlibDomain = domainStored
       }
-      if (annaDomainStored) {
-        currentAnnaDomain = annaDomainStored
+      if (welibDomainStored) {
+        currentWelibDomain = welibDomainStored
       }
       if (audiobookbayDomainStored) {
         currentAudiobookbayDomain = normalizeAudiobookbayDomain(audiobookbayDomainStored)
       }
-      if (annaFiltersStored) {
-        annaFilters = annaFiltersStored
+      if (welibFiltersStored) {
+        welibFilters = welibFiltersStored
       }
       if (zlibFiltersStored) {
         zlibFilters = zlibFiltersStored
@@ -511,7 +511,7 @@ let lastUrl = window.location.href
 const handleDomChange = () => {
   if (
     !enabledBySource.zlib &&
-    !enabledBySource.anna &&
+    !enabledBySource.welib &&
     !enabledBySource.audiobookbay &&
     !enabledBySource.gutenberg &&
     !enabledBySource.oceanofpdf
@@ -551,8 +551,8 @@ chrome.storage.onChanged.addListener((changes, areaName) => {
   if (ZLIB_DOMAIN_KEY in changes) {
     currentZlibDomain = changes[ZLIB_DOMAIN_KEY].newValue || DEFAULT_DOMAIN
   }
-  if (ANNA_DOMAIN_KEY in changes) {
-    currentAnnaDomain = changes[ANNA_DOMAIN_KEY].newValue || DEFAULT_ANNA_DOMAIN
+  if (WELIB_DOMAIN_KEY in changes) {
+    currentWelibDomain = changes[WELIB_DOMAIN_KEY].newValue || DEFAULT_WELIB_DOMAIN
   }
   if (AUDIOBOOKBAY_DOMAIN_KEY in changes) {
     currentAudiobookbayDomain =
@@ -561,8 +561,8 @@ chrome.storage.onChanged.addListener((changes, areaName) => {
       )
   }
 
-  if (ANNA_FILTERS_KEY in changes) {
-    annaFilters = changes[ANNA_FILTERS_KEY].newValue || {}
+  if (WELIB_FILTERS_KEY in changes) {
+    welibFilters = changes[WELIB_FILTERS_KEY].newValue || {}
   }
   if (ZLIB_FILTERS_KEY in changes) {
     zlibFilters = changes[ZLIB_FILTERS_KEY].newValue || {}
@@ -572,9 +572,9 @@ chrome.storage.onChanged.addListener((changes, areaName) => {
     const zlibNext = changes[ZLIB_ENABLED_KEY].newValue
     enabledBySource.zlib = typeof zlibNext === "boolean" ? zlibNext : false
   }
-  if (ANNA_ENABLED_KEY in changes) {
-    const annaNext = changes[ANNA_ENABLED_KEY].newValue
-    enabledBySource.anna = typeof annaNext === "boolean" ? annaNext : false
+  if (WELIB_ENABLED_KEY in changes) {
+    const welibNext = changes[WELIB_ENABLED_KEY].newValue
+    enabledBySource.welib = typeof welibNext === "boolean" ? welibNext : true
   }
   if (AUDIOBOOKBAY_ENABLED_KEY in changes) {
     const audiobookbayNext = changes[AUDIOBOOKBAY_ENABLED_KEY].newValue

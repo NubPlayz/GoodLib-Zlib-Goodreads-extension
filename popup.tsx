@@ -4,22 +4,22 @@ import { useEffect, useState, type ChangeEvent } from "react"
 import "./popup.css"
 import mascotCat from "./mascot cat.png"
 import {
-  ANNA_DOMAIN_KEY,
   AUDIOBOOKBAY_DOMAIN_KEY,
-  DEFAULT_ANNA_DOMAIN,
   DEFAULT_AUDIOBOOKBAY_DOMAIN,
+  DEFAULT_WELIB_DOMAIN,
   DEFAULT_ZLIB_DOMAIN,
+  WELIB_DOMAIN_KEY,
   ZLIB_DOMAIN_KEY
 } from "./search-filters"
 
 const ZLIB_ENABLED_KEY = "zlibEnabled"
-const ANNA_ENABLED_KEY = "annaEnabled"
+const WELIB_ENABLED_KEY = "welibEnabled"
 const AUDIOBOOKBAY_ENABLED_KEY = "audiobookbayEnabled"
 const GUTENBERG_ENABLED_KEY = "gutenbergEnabled"
 const OCEANOFPDF_ENABLED_KEY = "oceanofpdfEnabled"
 const DEFAULT_DOMAIN = DEFAULT_ZLIB_DOMAIN
 
-type SourceKey = "zlib" | "anna" | "audiobookbay" | "gutenberg" | "oceanofpdf"
+type SourceKey = "zlib" | "welib" | "audiobookbay" | "gutenberg" | "oceanofpdf"
 
 type SourceConfig = {
   avatarClassName?: string
@@ -48,15 +48,15 @@ const sourceConfig: Record<SourceKey, SourceConfig> = {
     tagClassName: "anime-tag-zlib",
     trackClassName: "zlib-switch"
   },
-  anna: {
-    avatarClassName: "popup-avatar--anna",
-    avatarText: "A",
-    label: "Anna's",
-    rowClassName: "anime-row-anna",
-    storageKey: ANNA_ENABLED_KEY,
-    subtitle: DEFAULT_ANNA_DOMAIN,
-    tagClassName: "anime-tag-anna",
-    trackClassName: "anna-switch"
+  welib: {
+    avatarClassName: "popup-avatar--welib",
+    avatarText: "W",
+    label: "WeLib",
+    rowClassName: "anime-row-welib",
+    storageKey: WELIB_ENABLED_KEY,
+    subtitle: DEFAULT_WELIB_DOMAIN,
+    tagClassName: "anime-tag-welib",
+    trackClassName: "welib-switch"
   },
   audiobookbay: {
     avatarClassName: "popup-avatar--audiobookbay",
@@ -90,11 +90,11 @@ const sourceConfig: Record<SourceKey, SourceConfig> = {
   }
 }
 
-const sourceKeys: SourceKey[] = ["zlib", "anna", "audiobookbay", "oceanofpdf", "gutenberg"]
+const sourceKeys: SourceKey[] = ["zlib", "welib", "audiobookbay", "oceanofpdf", "gutenberg"]
 
 const defaultSourceState: SourceState = {
   zlib: true,
-  anna: true,
+  welib: true,
   audiobookbay: true,
   gutenberg: true,
   oceanofpdf: true
@@ -102,7 +102,7 @@ const defaultSourceState: SourceState = {
 
 const defaultSubtitles: SubtitleState = {
   zlib: DEFAULT_DOMAIN,
-  anna: DEFAULT_ANNA_DOMAIN,
+  welib: DEFAULT_WELIB_DOMAIN,
   audiobookbay: formatDomainSubtitle(DEFAULT_AUDIOBOOKBAY_DOMAIN),
   gutenberg: sourceConfig.gutenberg.subtitle,
   oceanofpdf: sourceConfig.oceanofpdf.subtitle
@@ -128,7 +128,7 @@ const isString = (value: unknown): value is string => typeof value === "string"
 
 const getSourceStateFromStorage = (result: Record<string, unknown>): SourceState => ({
   zlib: isBoolean(result[ZLIB_ENABLED_KEY]) ? result[ZLIB_ENABLED_KEY] : defaultSourceState.zlib,
-  anna: isBoolean(result[ANNA_ENABLED_KEY]) ? result[ANNA_ENABLED_KEY] : defaultSourceState.anna,
+  welib: isBoolean(result[WELIB_ENABLED_KEY]) ? result[WELIB_ENABLED_KEY] : defaultSourceState.welib,
   audiobookbay: isBoolean(result[AUDIOBOOKBAY_ENABLED_KEY])
     ? result[AUDIOBOOKBAY_ENABLED_KEY]
     : defaultSourceState.audiobookbay,
@@ -142,7 +142,7 @@ const getSourceStateFromStorage = (result: Record<string, unknown>): SourceState
 
 const getSubtitlesFromStorage = (result: Record<string, unknown>): SubtitleState => ({
   zlib: isString(result[ZLIB_DOMAIN_KEY]) ? result[ZLIB_DOMAIN_KEY] : DEFAULT_DOMAIN,
-  anna: isString(result[ANNA_DOMAIN_KEY]) ? result[ANNA_DOMAIN_KEY] : DEFAULT_ANNA_DOMAIN,
+  welib: isString(result[WELIB_DOMAIN_KEY]) ? result[WELIB_DOMAIN_KEY] : DEFAULT_WELIB_DOMAIN,
   audiobookbay: formatDomainSubtitle(
     isString(result[AUDIOBOOKBAY_DOMAIN_KEY])
       ? result[AUDIOBOOKBAY_DOMAIN_KEY]
@@ -162,12 +162,12 @@ function Popup() {
     chrome.storage.sync.get(
       [
         ZLIB_ENABLED_KEY,
-        ANNA_ENABLED_KEY,
+        WELIB_ENABLED_KEY,
         AUDIOBOOKBAY_ENABLED_KEY,
         GUTENBERG_ENABLED_KEY,
         OCEANOFPDF_ENABLED_KEY,
         ZLIB_DOMAIN_KEY,
-        ANNA_DOMAIN_KEY,
+        WELIB_DOMAIN_KEY,
         AUDIOBOOKBAY_DOMAIN_KEY
       ],
       (result) => {
@@ -214,10 +214,10 @@ function Popup() {
           didChange = true
         }
 
-        if (ANNA_DOMAIN_KEY in changes) {
-          nextSubtitles.anna = isString(changes[ANNA_DOMAIN_KEY].newValue)
-            ? changes[ANNA_DOMAIN_KEY].newValue
-            : DEFAULT_ANNA_DOMAIN
+        if (WELIB_DOMAIN_KEY in changes) {
+          nextSubtitles.welib = isString(changes[WELIB_DOMAIN_KEY].newValue)
+            ? changes[WELIB_DOMAIN_KEY].newValue
+            : DEFAULT_WELIB_DOMAIN
           didChange = true
         }
 

@@ -93,7 +93,7 @@
     border-color 0.28s ease;
 }
 
-.popup-avatar--anna {
+.popup-avatar--welib {
   background: #00d1b2;
 }
 
@@ -196,7 +196,7 @@
   background: #3b82f6;
 }
 
-.popup-toggle input:checked+.popup-toggle-track.anna-switch {
+.popup-toggle input:checked+.popup-toggle-track.welib-switch {
   background: #10b981;
 }
 
