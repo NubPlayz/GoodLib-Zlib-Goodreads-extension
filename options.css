@@ -202,11 +202,15 @@ select:focus {
 }
 
 .footer {
-  margin-top: 60px;
+  margin-top: 28px;
   font-size: 14px;
   color: #888;
   border-top: 1px solid rgba(0, 0, 0, 0.08);
-  padding-top: 24px;
+  padding-top: 18px;
+}
+
+.footer > p:first-child {
+  margin-top: 0;
 }
 
 .footer a {
@@ -223,6 +227,70 @@ select:focus {
 
 .footer-feedback a {
   color: #777;
+}
+
+.options-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 44px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.options-switch input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.options-switch-track {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: #d4d4d8;
+  transition: background-color 0.2s ease;
+}
+
+.options-switch-track::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.options-switch input:checked + .options-switch-track {
+  background: #3b82f6;
+}
+
+.options-switch input:checked + .options-switch-track::before {
+  transform: translateX(20px);
+}
+
+.options-switch input:focus-visible + .options-switch-track {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+.cat-mode-preview {
+  display: block;
+}
+
+.cat-mode-preview-gif {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
 }
 
 @media (max-width: 600px) {

@@ -1,9 +1,12 @@
 import { useEffect, useState } from "react"
 import { MultiSelectDropdown } from "./MultiSelectDropdown"
+import billiGif from "./billli.gif"
 import "./options.css"
 import {
   AUDIOBOOKBAY_DOMAIN_KEY,
+  BILLI_MODE_KEY,
   DEFAULT_AUDIOBOOKBAY_DOMAIN,
+  DEFAULT_BILLI_MODE,
   DEFAULT_WELIB_DOMAIN,
   DEFAULT_ZLIB_DOMAIN,
   WELIB_DOMAIN_KEY,
@@ -76,6 +79,8 @@ function OptionsIndex() {
     languages: []
   })
 
+  const [catMode, setCatMode] = useState(DEFAULT_BILLI_MODE)
+
   const [isWelibAdvancedOpen, setIsWelibAdvancedOpen] = useState(false)
   const [isZlibAdvancedOpen, setIsZlibAdvancedOpen] = useState(false)
 
@@ -86,13 +91,17 @@ function OptionsIndex() {
         WELIB_DOMAIN_KEY,
         AUDIOBOOKBAY_DOMAIN_KEY,
         WELIB_FILTERS_KEY,
-        ZLIB_FILTERS_KEY
+        ZLIB_FILTERS_KEY,
+        BILLI_MODE_KEY
       ],
       (res) => {
         if (res[ZLIB_DOMAIN_KEY]) setSelectedDomain(res[ZLIB_DOMAIN_KEY])
         if (res[WELIB_DOMAIN_KEY]) setSelectedWelibDomain(res[WELIB_DOMAIN_KEY])
         if (res[AUDIOBOOKBAY_DOMAIN_KEY]) {
           setSelectedAudiobookbayDomain(res[AUDIOBOOKBAY_DOMAIN_KEY])
+        }
+        if (typeof res[BILLI_MODE_KEY] === "boolean") {
+          setCatMode(res[BILLI_MODE_KEY])
         }
         if (res[WELIB_FILTERS_KEY]) {
           setWelibFilters({
@@ -119,6 +128,11 @@ function OptionsIndex() {
       }
     )
   }, [])
+
+  const handleCatModeChange = (enabled: boolean) => {
+    setCatMode(enabled)
+    chrome.storage.sync.set({ [BILLI_MODE_KEY]: enabled })
+  }
 
   const handleDomainChange = (domain: string) => {
     setSelectedDomain(domain)
@@ -377,6 +391,29 @@ function OptionsIndex() {
                 </option>
               ))}
             </select>
+          </div>
+        </section>
+
+        <section className="settings-section">
+          <div className="section-header">
+            <h2>Alternative Display: Cat Badge</h2>
+            <label className="options-switch" htmlFor="cat-mode-toggle">
+              <input
+                id="cat-mode-toggle"
+                type="checkbox"
+                checked={catMode}
+                onChange={(e) => handleCatModeChange(e.target.checked)}
+              />
+              <span className="options-switch-track" aria-hidden="true" />
+            </label>
+          </div>
+          <p className="description">Keep all your sources together</p>
+          <div className="cat-mode-preview">
+            <img
+              className="cat-mode-preview-gif"
+              src={billiGif}
+              alt="Cat Badge preview"
+            />
           </div>
         </section>
 
