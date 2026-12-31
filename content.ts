@@ -1,5 +1,5 @@
 import { animate } from "animejs"
-import mascotCat from "data-base64:~mascot cat.png"
+import mascotCat from "url:./assets/mascot-cat.png"
 import "./content.css"
 import {
   AUDIOBOOKBAY_DOMAIN_KEY,
@@ -601,7 +601,9 @@ const makeBilliTrigger = (): HTMLButtonElement => {
   trigger.className = "goodlib-billi-trigger"
 
   const img = document.createElement("img")
-  img.src = mascotCat
+  img.src = mascotCat.includes("://")
+    ? mascotCat
+    : chrome.runtime.getURL(mascotCat.replace(/^\//, ""))
   img.alt = ""
   img.className = "goodlib-billi-cat"
   img.draggable = false
