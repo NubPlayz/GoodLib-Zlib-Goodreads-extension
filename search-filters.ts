@@ -25,6 +25,9 @@ export const AUDIOBOOKBAY_DOMAIN_KEY = "audiobookbayDomain"
 export const WELIB_FILTERS_KEY = "welibFilters"
 export const ZLIB_FILTERS_KEY = "zlibFilters"
 
+export const BILLI_MODE_KEY = "billiMode"
+export const DEFAULT_BILLI_MODE = false
+
 export const WELIB_SORT_OPTIONS: FilterOption[] = [
   { value: "", label: "Most Relevant" },
   { value: "newest", label: "Newest (Publication Year)" },
