@@ -293,6 +293,73 @@ select:focus {
   border: 1px solid rgba(0, 0, 0, 0.1);
 }
 
+.kofi-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 20px;
+  border-radius: 12px;
+  border: 2px solid #ff5a16;
+  background: #ffffff;
+  color: #1f2937;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 2px 10px rgba(255, 90, 22, 0.14);
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease,
+    background-color 0.22s ease,
+    color 0.2s ease;
+}
+
+.kofi-link-btn:hover {
+  background: #fff8f2;
+  color: #111827;
+  box-shadow: 0 6px 20px rgba(255, 90, 22, 0.28);
+  transform: translateY(-1.5px);
+}
+
+.kofi-link-btn:hover .kofi-icon {
+  animation: kofi-cup-wiggle 0.55s ease;
+}
+
+.kofi-link-btn:focus-visible {
+  outline: 2px solid #ff5a16;
+  outline-offset: 2px;
+}
+
+.kofi-icon {
+  height: 18px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  flex: 0 0 auto;
+  transform-origin: center bottom;
+}
+
+@keyframes kofi-cup-wiggle {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  25% {
+    transform: rotate(-12deg) scale(1.1);
+  }
+  55% {
+    transform: rotate(10deg) scale(1.1);
+  }
+  80% {
+    transform: rotate(-5deg) scale(1.04);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kofi-link-btn:hover .kofi-icon {
+    animation: none;
+  }
+}
+
 @media (max-width: 600px) {
   .options-container {
     padding: 24px 12px;

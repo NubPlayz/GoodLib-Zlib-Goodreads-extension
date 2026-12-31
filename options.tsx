@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import { MultiSelectDropdown } from "./MultiSelectDropdown"
+import kofiLogo from "./assets/ko-fi.png"
 import billiGif from "./billli.gif"
 import "./options.css"
 import {
@@ -415,6 +416,30 @@ function OptionsIndex() {
               alt="Cat Badge preview"
             />
           </div>
+        </section>
+
+        <section className="settings-section">
+          <div className="section-header">
+            <h2>Support the Project</h2>
+          </div>
+          <p className="description">
+            If GoodLIB or any of my other free and open-source projects have
+            been helpful to you, consider supporting my work on Ko-fi.
+          </p>
+          <a
+            className="kofi-link-btn"
+            href="https://ko-fi.com/nubplayz"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img
+              className="kofi-icon"
+              src={kofiLogo}
+              alt=""
+              aria-hidden="true"
+            />
+            <span>Support me on Ko-fi</span>
+          </a>
         </section>
 
         <footer className="footer">

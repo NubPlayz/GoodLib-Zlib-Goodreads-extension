@@ -2,6 +2,7 @@ import { animate } from "animejs"
 import { useEffect, useState, type ChangeEvent } from "react"
 
 import "./popup.css"
+import kofiLogo from "./assets/ko-fi.png"
 import mascotCat from "./mascot cat.png"
 import {
   AUDIOBOOKBAY_DOMAIN_KEY,
@@ -338,6 +339,20 @@ function Popup() {
           </span>
           <span>Settings</span>
         </button>
+
+        <a
+          className="popup-action-btn popup-kofi-btn"
+          href="https://ko-fi.com/nubplayz"
+          target="_blank"
+          rel="noopener noreferrer">
+          <img
+            className="popup-kofi-icon"
+            src={kofiLogo}
+            alt=""
+            aria-hidden="true"
+          />
+          <span>Support me</span>
+        </a>
       </div>
     </div>
   )
