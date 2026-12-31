@@ -1,8 +1,8 @@
 {
   "name": "goodlib",
   "displayName": "GoodLIB -Zlib & Anna's Archive Extension",
-  "version": "1.0.12",
-  "description": "Open books from Goodreads,StoryGraph,Hardcover,Babelio and more in Z-Lib,Anna's Archive,AudiobookBay,GutenBerg or WeLib in one click.",
+  "version": "1.0.13",
+  "description": "Open books from Goodreads,StoryGraph,Hardcover,Babelio and more in Z-Lib,Anna's Archive,AudiobookBay,GutenBerg or WeLib in one click",
   "author": "nubplayz",
   "scripts": {
     "dev": "plasmo dev",
