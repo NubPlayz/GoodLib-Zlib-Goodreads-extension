@@ -260,15 +260,67 @@
   flex: 1;
 }
 
-.popup-settings-btn {
-  flex: 1 0 100% !important;
-}
-
 .popup-action-btn:hover {
   background: #f8fbff;
   border-color: #bfd2f6;
   box-shadow: 0 4px 12px rgba(66, 88, 255, 0.14);
   transform: translateY(-1px);
+}
+
+.popup-action-btn.popup-kofi-btn {
+  border: 1.5px solid #ff5a16;
+  background: #ffffff;
+  color: #1f2937;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(255, 90, 22, 0.12);
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease,
+    background-color 0.22s ease,
+    color 0.2s ease;
+}
+
+.popup-action-btn.popup-kofi-btn:hover {
+  background: #fff8f2;
+  border-color: #ff5a16;
+  color: #111827;
+  box-shadow: 0 5px 18px rgba(255, 90, 22, 0.28);
+  transform: translateY(-1.5px);
+}
+
+.popup-action-btn.popup-kofi-btn:hover .popup-kofi-icon {
+  animation: kofi-cup-wiggle 0.55s ease;
+}
+
+.popup-kofi-icon {
+  height: 15px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  flex: 0 0 auto;
+  transform-origin: center bottom;
+}
+
+@keyframes kofi-cup-wiggle {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  25% {
+    transform: rotate(-12deg) scale(1.1);
+  }
+  55% {
+    transform: rotate(10deg) scale(1.1);
+  }
+  80% {
+    transform: rotate(-5deg) scale(1.04);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .popup-action-btn.popup-kofi-btn:hover .popup-kofi-icon {
+    animation: none;
+  }
 }
 
 .popup-action-star {
