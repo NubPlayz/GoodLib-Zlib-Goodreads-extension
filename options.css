@@ -164,6 +164,14 @@ body {
   margin-bottom: 20px;
 }
 
+.welib-rip {
+  font-family: "EB Garamond", Georgia, serif;
+  font-size: 14px;
+  font-weight: 400;
+  font-style: italic;
+  color: #8a8278;
+}
+
 .form-group {
   margin-bottom: 20px;
 }

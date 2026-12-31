@@ -190,7 +190,10 @@ function OptionsIndex() {
         <p className="last-updated">Customize source domains and search filters.</p>
         <section className="settings-section">
           <div className="section-header">
-            <h2>WeLib Settings</h2>
+            <h2>
+              WeLib Settings{" "}
+              <span className="welib-rip">(RIP Anna&apos;s Archive)</span>
+            </h2>
           </div>
           <p className="description">
             Configure mirror domain and custom search filters for WeLib.
