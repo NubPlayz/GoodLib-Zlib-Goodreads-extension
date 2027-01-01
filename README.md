@@ -7,7 +7,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
 
-**Open any Goodreads or Hardcover book on Anna's Archive, Z-Library, or Gutenberg in one click.**
+**Open any Goodreads , Storygraph , Hardcover book or more on ~~Anna's Archive~~ (RIP), Z-Library, Welib , OceanofPDF , ABB or Gutenberg in one click.**
 
 GoodLib is a free, open source browser extension that injects source badges directly onto Goodreads and Hardcover book pages. No more copying titles and searching manually 
 
@@ -20,7 +20,8 @@ Similar extension - [Z-libbrary-searcher](https://chromewebstore.google.com/deta
 ## Features
 
 
-<img width="1280" height="800" alt="Untitled design (5)" src="https://github.com/user-attachments/assets/7debd26f-9192-4c7f-8714-503f9ed4febf" />
+<img width="1280" height="800" alt="pic1_1280x800" src="https://github.com/user-attachments/assets/d7171e07-9f73-41b7-bd11-2ef9e740dcae" />
+
 
 
 
@@ -38,7 +39,18 @@ Similar extension - [Z-libbrary-searcher](https://chromewebstore.google.com/deta
 ## Demo 
 
 
-https://github.com/user-attachments/assets/04edaabf-a3df-471f-8cd1-5a308f5572c8
+
+https://github.com/user-attachments/assets/91372ca7-4e52-47b8-b715-628221c0c7cd
+
+### Alternate display ( toggle it in options page)
+
+
+
+https://github.com/user-attachments/assets/324a2135-967b-4ce3-9347-1648af56b3b3
+
+
+
+
 
 ## Mobile view (firefox)
 
@@ -63,18 +75,31 @@ https://github.com/user-attachments/assets/7f2a5aa0-b6c8-4a2d-be4d-8d6b4daaefb1
 | Chrome | [Chrome Web Store](https://chromewebstore.google.com/detail/goodlib-zlib-annas-archiv/aiampblkjnmfogckjfiecodcnenleehp) |
 | Firefox | [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/goodlib-zlib-anna-s-archive/) |
 | Firefox Mobile | [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/goodlib-zlib-anna-s-archive/) |
+| Edge | [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/goodlib-zlib-annas-ar/hoifiaghenajmfpkfelkkgdnfnkbehob) |
 
 
 
 ## Supported Sources
 
 
- - Anna's Archive
+ - ~~Anna's Archive~~ (RIP)
  - Z-Library
- - Project Gutenberg 
+ - Project Gutenberg
+ - Ocean of PDF
+ - Welib
+ - AudioBookBay
 > More sources planned based on feedback.
 
----
+
+## Supported Sites
+ - Goodreads
+ - StoryGraph
+ - Hardcover
+ - Babelio
+ - Novelupdates
+ - barnes&noble
+
+> More sites planned based on feedback.
 
 ## Tech Stack
 
